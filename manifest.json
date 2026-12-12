@@ -1,0 +1,10 @@
+{
+  "name": "Kapylala — Pitný režim",
+  "short_name": "Kapylala",
+  "description": "Sledování pitného režimu s koeficienty hydratace a maskotem Kapylalou.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#4ea8de",
+  "orientation": "portrait"
+}

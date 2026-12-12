@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kapylala" />
+  <meta name="theme-color" content="#f4efe6" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Kapylala — Pitný režim</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --card: #ffffff;
+      --card-soft: #ebe3d5;
+      --text: #2f251e;
+      --muted: #7c6a5c;
+      --accent: #3b9ad9;
+      --accent-dark: #2578b0;
+      --green: #38a169;
+      --amber: #dd6b20;
+      --border: #e2d7c7;
+      --shadow: 0 8px 24px rgba(47, 37, 30, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding: env(safe-area-inset-top, 12px) 14px env(safe-area-inset-bottom, 20px);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Horní lišta */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Hlavní karta s Kapylalou */
+    .hero-card {
+      background: var(--card);
+      border-radius: 26px;
+      padding: 16px 16px 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .capy-stage {
+      width: 220px;
+      height: 195px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .capy-stage.sip {
+      animation: sipBounce 0.55s ease;
+    }
+
+    @keyframes sipBounce {
+      0% { transform: scale(1, 1); }
+      35% { transform: scale(1.07, 0.94); }
+      70% { transform: scale(0.97, 1.03); }
+      100% { transform: scale(1, 1); }
+    }
+
+    .wave-group {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wave-anim {
+      animation: waveSlide 4s linear infinite;
+    }
+
+    @keyframes waveSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-120px); }
+    }
+
+    .stats-row {
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .main-ml {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .main-ml span {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .sub-info {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .mood-bubble {
+      margin-top: 10px;
+      background: var(--card-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Výběr objemu */
+    .section-card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .volume-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .vol-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 2px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vol-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Mřížka nápojů */
+    .drinks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .drink-btn {
+      border: 1px solid var(--border);
+      background: #faf7f2;
+      border-radius: 16px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s ease, border-color 0.15s;
+    }
+
+    .drink-btn:active {
+      transform: scale(0.95);
+    }
+
+    .drink-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .drink-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .drink-coeff {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(59, 154, 217, 0.13);
+      color: var(--accent-dark);
+    }
+
+    .drink-coeff.low {
+      background: rgba(221, 107, 32, 0.14);
+      color: var(--amber);
+    }
+
+    .drink-coeff.high {
+      background: rgba(56, 161, 105, 0.14);
+      color: var(--green);
+    }
+
+    .drink-add-new {
+      border: 1.5px dashed #c7b8a3;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    /* Dnešní záznamy */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .log-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .log-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .log-title {
+      font-weight: 700;
+    }
+
+    .log-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .del-log {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    /* 7denní historie */
+    .week-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 86px;
+      padding-top: 8px;
+    }
+
+    .day-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .day-track {
+      width: 100%;
+      max-width: 26px;
+      height: 58px;
+      background: var(--bg);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      border: 1px solid var(--border);
+    }
+
+    .day-fill {
+      width: 100%;
+      background: var(--accent);
+      border-radius: 6px 6px 0 0;
+      transition: height 0.4s ease;
+    }
+
+    .day-fill.done {
+      background: var(--green);
+    }
+
+    .day-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Modální okna */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 20, 16, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 88dvh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .field input {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 15px;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .emoji-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .emoji-opt {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .emoji-opt.selected {
+      border: 2px solid var(--accent);
+      background: rgba(59, 154, 217, 0.14);
+    }
+
+    .color-picker {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-opt {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-opt.selected {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--card-soft);
+      color: var(--text);
+    }
+
+    .custom-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .custom-manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <span style="font-size:26px;">🍊</span>
+        <h1>Kapylala</h1>
+      </div>
+      <div class="header-actions">
+        <div class="pill" title="Dny v řadě se splněným cílem">🔥 <span id="streakCount">0</span> d</div>
+        <button class="icon-btn" id="settingsBtn" title="Denní cíl a správa nápojů">⚙️</button>
+      </div>
+    </header>
+
+    <!-- HLAVNÍ VIZUÁL KAPYLALY -->
+    <section class="hero-card">
+      <div class="capy-stage" id="capyStage" title="Klikni pro rychlý doušek vody">
+        <svg viewBox="0 0 240 210" width="220" height="195" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Obrys Kapylaly jako ořezová maska pro hladinu vody -->
+            <clipPath id="capyClip">
+              <path d="M 52 146
+                       C 42 132, 42 104, 56 84
+                       C 64 72, 74 62, 92 56
+                       C 108 51, 134 51, 152 60
+                       C 172 70, 185 88, 188 110
+                       C 191 132, 180 156, 158 168
+                       C 138 179, 98 180, 74 170
+                       C 62 165, 56 155, 52 146 Z" />
+            </clipPath>
+          </defs>
+
+          <!-- Stín pod Kapylalou -->
+          <ellipse cx="120" cy="182" rx="68" ry="11" fill="#dfd4c3" />
+
+          <!-- Základní silueta těla (prázdný stav) -->
+          <path d="M 52 146
+                   C 42 132, 42 104, 56 84
+                   C 64 72, 74 62, 92 56
+                   C 108 51, 134 51, 152 60
+                   C 172 70, 185 88, 188 110
+                   C 191 132, 180 156, 158 168
+                   C 138 179, 98 180, 74 170
+                   C 62 165, 56 155, 52 146 Z"
+                fill="#e6dac8" stroke="#8c6d53" stroke-width="3.5" />
+
+          <!-- Plnící se hladina tekutiny uvnitř Kapylaly -->
+          <g clip-path="url(#capyClip)">
+            <g id="waterLevelGroup" class="wave-group" transform="translate(0, 182)">
+              <path id="waterWavePath" class="wave-anim"
+                    d="M 0 0 Q 30 -8 60 0 T 120 0 T 180 0 T 240 0 T 300 0 T 360 0 L 360 170 L 0 170 Z"
+                    fill="#3b9ad9" opacity="0.88" />
+            </g>
+          </g>
+
+          <!-- Vnější obrys přes hladinu -->
+          <path d="M 52 146
+                   C 42 132, 42 104, 56 84
+                   C 64 72, 74 62, 92 56
+                   C 108 51, 134 51, 152 60
+                   C 172 70, 185 88, 188 110
+                   C 191 132, 180 156, 158 168
+                   C 138 179, 98 180, 74 170
+                   C 62 165, 56 155, 52 146 Z"
+                fill="none" stroke="#6f533c" stroke-width="3.5" />
+
+          <!-- Ouško -->
+          <path d="M 142 56 C 148 41, 165 44, 161 62" fill="#b99372" stroke="#6f533c" stroke-width="3.5" stroke-linecap="round" />
+
+          <!-- Mandarinka / yuzu na hlavě (typický detail kapybary) -->
+          <circle cx="114" cy="44" r="13" fill="#f59e0b" stroke="#6f533c" stroke-width="3" />
+          <path d="M 114 31 C 118 23, 128 24, 126 31 C 121 33, 117 32, 114 31 Z" fill="#48bb78" stroke="#6f533c" stroke-width="2" />
+
+          <!-- Čumáček (světlejší ploška vlevo) -->
+          <ellipse cx="74" cy="108" rx="23" ry="20" fill="#cbb094" opacity="0.72" />
+
+          <!-- Zavřené klidné oči kapybary -->
+          <path d="M 103 88 Q 112 94 121 88" fill="none" stroke="#3f2e21" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M 134 90 Q 142 96 150 90" fill="none" stroke="#3f2e21" stroke-width="3.2" stroke-linecap="round" />
+
+          <!-- Nozdry a klidný úsměv -->
+          <circle cx="66" cy="102" r="2.6" fill="#3f2e21" />
+          <circle cx="77" cy="103" r="2.6" fill="#3f2e21" />
+          <path d="M 71 106 L 71 115 M 63 117 Q 71 122 80 116" fill="none" stroke="#3f2e21" stroke-width="2.8" stroke-linecap="round" />
+
+          <!-- Růžové tvářičky (zobrazí se při vyšší hydrataci) -->
+          <ellipse id="blushLeft" cx="96" cy="103" rx="6" ry="3.5" fill="#f687b3" opacity="0.35" />
+          <ellipse id="blushRight" cx="155" cy="105" rx="6" ry="3.5" fill="#f687b3" opacity="0.35" />
+        </svg>
+      </div>
+
+      <div class="stats-row">
+        <div class="main-ml"><strong id="effectiveMl">0</strong> <span>/ <span id="goalMlLabel">2500</span> ml</span></div>
+        <div class="sub-info" id="rawVsEffective">Splněno 0 % • Skutečný objem: 0 ml</div>
+      </div>
+
+      <div class="mood-bubble" id="moodText">Kapylala čeká na první doušek vody 💧</div>
+    </section>
+
+    <!-- VÝBĚR OBJEMU A NÁPOJŮ -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-title">1. Vyber objem</span>
+        <button id="customVolBtn" style="border:none;background:none;color:var(--accent-dark);font-weight:700;font-size:13px;cursor:pointer;">Jiný objem…</button>
+      </div>
+
+      <div class="volume-bar" id="volumeBar">
+        <button class="vol-btn" data-vol="100">100 ml</button>
+        <button class="vol-btn" data-vol="200">200 ml</button>
+        <button class="vol-btn active" data-vol="250">250 ml</button>
+        <button class="vol-btn" data-vol="330">330 ml</button>
+        <button class="vol-btn" data-vol="500">500 ml</button>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">2. Ťukni na nápoj (s koeficientem)</span>
+      </div>
+
+      <div class="drinks-grid" id="drinksGrid"></div>
+    </section>
+
+    <!-- DNEŠNÍ ZÁZNAMY -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-title">Dnes vypito</span>
+        <span style="font-size:12px;color:var(--muted);" id="todayCountLabel">0 záznamů</span>
+      </div>
+      <div class="log-list" id="todayLogList"></div>
+    </section>
+
+    <!-- PŘEHLED POSLEDNÍCH 7 DNŮ -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-title">Posledních 7 dnů</span>
+        <span style="font-size:12px;color:var(--muted);">Zelená = splněný cíl</span>
+      </div>
+      <div class="week-bars" id="weekBars"></div>
+    </section>
+  </div>
+
+  <!-- MODÁLNÍ OKNO: PŘIDAT VLASTNÍ NÁPOJ -->
+  <div class="modal-backdrop" id="addDrinkModal">
+    <div class="modal">
+      <h2>Nový vlastní nápoj</h2>
+
+      <div class="field">
+        <label>Název nápoje</label>
+        <input type="text" id="newDrinkName" placeholder="Např. Yerba maté, Domácí mošt, Iontový nápoj…" maxlength="24" />
+      </div>
+
+      <div class="field">
+        <label>Koeficient hydratace (%)</label>
+        <input type="number" id="newDrinkFactor" value="95" min="10" max="150" step="5" />
+        <span style="font-size:12px;color:var(--muted);">Voda = 100 %, bylinkový čaj ≈ 95 %, káva ≈ 80 %, mléko/iont ≈ 110 %.</span>
+      </div>
+
+      <div class="field">
+        <label>Výchozí objem při klepnutí (volitelné, ml — nech prázdné pro použití horního výběru)</label>
+        <input type="number" id="newDrinkDefaultVol" placeholder="Např. 250" min="20" max="2000" step="10" />
+      </div>
+
+      <div class="field">
+        <label>Ikonka</label>
+        <div class="emoji-picker" id="emojiPicker"></div>
+      </div>
+
+      <div class="field">
+        <label>Barva hladiny v Kapylale</label>
+        <div class="color-picker" id="colorPicker"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelAddDrink">Zrušit</button>
+        <button class="btn btn-primary" id="saveAddDrink">Uložit nápoj</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODÁLNÍ OKNO: NASTAVENÍ CÍLE A VLASTNÍCH NÁPOJŮ -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>Nastavení Kapylaly</h2>
+
+      <div class="field">
+        <label>Denní hydratační cíl (ml)</label>
+        <input type="number" id="goalInput" min="500" max="8000" step="100" />
+      </div>
+
+      <div class="field">
+        <label>Tvoje vlastní přidané nápoje</label>
+        <div class="custom-manage-list" id="customManageList"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="closeSettings">Zavřít</button>
+        <button class="btn btn-primary" id="saveSettings">Uložit nastavení</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'kapylala_v1';
+
+    const DEFAULT_DRINKS = [
+      { id: 'water', name: 'Čistá voda', icon: '💧', factor: 1.00, color: '#3b9ad9', custom: false },
+      { id: 'sparkling', name: 'Perlivá voda', icon: '🫧', factor: 1.00, color: '#4db6e5', custom: false },
+      { id: 'herbal', name: 'Bylinný čaj', icon: '🌿', factor: 0.95, color: '#68b984', custom: false },
+      { id: 'green_tea', name: 'Zelený / černý čaj', icon: '🍵', factor: 0.90, color: '#74a868', custom: false },
+      { id: 'coffee', name: 'Káva', icon: '☕', factor: 0.80, color: '#8d6346', custom: false },
+      { id: 'juice', name: 'Džus / šťáva', icon: '🍊', factor: 0.85, color: '#f59e0b', custom: false },
+      { id: 'milk', name: 'Mléko / kefír', icon: '🥛', factor: 1.10, color: '#90cdf4', custom: false },
+      { id: 'na_beer', name: 'Nealko pivo', icon: '🍺', factor: 0.90, color: '#eab308', custom: false }
+    ];
+
+    const EMOJI_CHOICES = ['🥤', '🧉', '🫖', '🍋', '🍉', '🥥', '🍓', '🧋', '🥛', '🍺', '⚡', '💧'];
+    const COLOR_CHOICES = ['#3b9ad9', '#38a169', '#8d6346', '#f59e0b', '#e53e3e', '#805ad5', '#319795'];
+
+    function getTodayKey(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() - offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            goalMl: parsed.goalMl || 2500,
+            selectedVol: parsed.selectedVol || 250,
+            customDrinks: Array.isArray(parsed.customDrinks) ? parsed.customDrinks : [],
+            logsByDate: parsed.logsByDate || {},
+            lastDrinkColor: parsed.lastDrinkColor || '#3b9ad9'
+          };
+        }
+      } catch (e) {}
+      return {
+        goalMl: 2500,
+        selectedVol: 250,
+        customDrinks: [],
+        logsByDate: {},
+        lastDrinkColor: '#3b9ad9'
+      };
+    }
+
+    let state = loadState();
+    let pickedEmoji = EMOJI_CHOICES[0];
+    let pickedColor = COLOR_CHOICES[0];
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getAllDrinks() {
+      return [...DEFAULT_DRINKS, ...state.customDrinks];
+    }
+
+    function getDayTotals(dateKey) {
+      const entries = state.logsByDate[dateKey] || [];
+      let raw = 0;
+      let effective = 0;
+      entries.forEach((e) => {
+        raw += e.rawMl;
+        effective += e.effectiveMl;
+      });
+      return { raw: Math.round(raw), effective: Math.round(effective), entries };
+    }
+
+    function computeStreak() {
+      let streak = 0;
+      const todayTotals = getDayTotals(getTodayKey(0));
+      if (todayTotals.effective >= state.goalMl) {
+        streak++;
+      }
+      for (let i = 1; i < 365; i++) {
+        const totals = getDayTotals(getTodayKey(i));
+        if (totals.effective >= state.goalMl) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function getMoodMessage(pct) {
+      if (pct === 0) return 'Kapylala čeká na první doušek vody 💧';
+      if (pct < 25) return 'Dobrý začátek! Kapylala se probouzí 🌿';
+      if (pct < 50) return 'Pěkně to přibývá, jen tak dál 🍊';
+      if (pct < 80) return 'Kapylala už si vesele rochní ve vodě 💦';
+      if (pct < 100) return 'Už jen kousek do denního cíle! ✨';
+      return 'Cíl splněn! Kapylala je maximálně spokojená 🥳';
+    }
+
+    function addDrinkEntry(drink, overrideVol = null) {
+      const rawMl = overrideVol || drink.defaultVol || state.selectedVol;
+      const effectiveMl = Math.round(rawMl * drink.factor);
+      const today = getTodayKey(0);
+
+      if (!state.logsByDate[today]) state.logsByDate[today] = [];
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
+
+      state.logsByDate[today].unshift({
+        id: Date.now() + Math.random(),
+        drinkId: drink.id,
+        name: drink.name,
+        icon: drink.icon,
+        factor: drink.factor,
+        color: drink.color || '#3b9ad9',
+        rawMl,
+        effectiveMl,
+        time: timeStr
+      });
+
+      state.lastDrinkColor = drink.color || '#3b9ad9';
+      saveState();
+
+      // Animace Kapylaly
+      const stage = document.getElementById('capyStage');
+      stage.classList.remove('sip');
+      void stage.offsetWidth;
+      stage.classList.add('sip');
+
+      renderAll();
+    }
+
+    function removeLogEntry(entryId) {
+      const today = getTodayKey(0);
+      if (!state.logsByDate[today]) return;
+      state.logsByDate[today] = state.logsByDate[today].filter((e) => e.id !== entryId);
+      saveState();
+      renderAll();
+    }
+
+    function renderHero() {
+      const today = getTodayKey(0);
+      const { raw, effective } = getDayTotals(today);
+      const goal = state.goalMl;
+      const pct = Math.round((effective / goal) * 100);
+      const clampedRatio = Math.min(effective / goal, 1);
+
+      document.getElementById('effectiveMl').textContent = effective;
+      document.getElementById('goalMlLabel').textContent = goal;
+      document.getElementById('rawVsEffective').textContent =
+        `Splněno ${pct} % • Skutečný objem: ${raw} ml`;
+      document.getElementById('moodText').textContent = getMoodMessage(pct);
+      document.getElementById('streakCount').textContent = computeStreak();
+
+      // Pohyb hladiny uvnitř Kapylaly (spodek těla ~182, vršek ~54)
+      const emptyY = 182;
+      const fullY = 54;
+      const targetY = emptyY - clampedRatio * (emptyY - fullY);
+      document.getElementById('waterLevelGroup').setAttribute('transform', `translate(0, ${targetY.toFixed(1)})`);
+
+      const wavePath = document.getElementById('waterWavePath');
+      wavePath.setAttribute('fill', pct >= 100 ? '#38a169' : state.lastDrinkColor);
+
+      const blushOpacity = pct >= 80 ? '0.75' : '0.3';
+      document.getElementById('blushLeft').setAttribute('opacity', blushOpacity);
+      document.getElementById('blushRight').setAttribute('opacity', blushOpacity);
+    }
+
+    function renderVolumes() {
+      document.querySelectorAll('.vol-btn').forEach((btn) => {
+        const v = Number(btn.dataset.vol);
+        btn.classList.toggle('active', v === state.selectedVol);
+      });
+    }
+
+    function renderDrinksGrid() {
+      const grid = document.getElementById('drinksGrid');
+      const drinks = getAllDrinks();
+
+      const cardsHtml = drinks.map((d) => {
+        const pct = Math.round(d.factor * 100);
+        let coeffClass = '';
+        if (pct < 90) coeffClass = 'low';
+        else if (pct > 100) coeffClass = 'high';
+
+        const volNote = d.defaultVol ? ` • ${d.defaultVol} ml` : '';
+        return `
+          <button class="drink-btn" data-id="${d.id}">
+            <span class="drink-icon">${d.icon}</span>
+            <span class="drink-name">${d.name}</span>
+            <span class="drink-coeff ${coeffClass}">${pct} %${volNote}</span>
+          </button>
+        `;
+      }).join('');
+
+      grid.innerHTML = cardsHtml + `
+        <button class="drink-btn drink-add-new" id="openAddDrinkBtn">
+          <span class="drink-icon">➕</span>
+          <span class="drink-name">Vlastní nápoj</span>
+          <span class="drink-coeff" style="background:transparent;color:var(--muted);">Přidat</span>
+        </button>
+      `;
+
+      grid.querySelectorAll('.drink-btn[data-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = getAllDrinks().find((d) => d.id === btn.dataset.id);
+          if (found) addDrinkEntry(found);
+        });
+      });
+
+      document.getElementById('openAddDrinkBtn').addEventListener('click', openAddDrinkModal);
+    }
+
+    function renderTodayLogs() {
+      const { entries } = getDayTotals(getTodayKey(0));
+      const list = document.getElementById('todayLogList');
+      document.getElementById('todayCountLabel').textContent = `${entries.length} záznamů`;
+
+      if (entries.length === 0) {
+        list.innerHTML = `<div style="font-size:13px;color:var(--muted);text-align:center;padding:12px 0;">Zatím dnes žádný záznam. Ťukni na nápoj výše.</div>`;
+        return;
+      }
+
+      list.innerHTML = entries.map((e) => {
+        const pct = Math.round(e.factor * 100);
+        return `
+          <div class="log-item">
+            <div class="log-left">
+              <span style="font-size:20px;">${e.icon}</span>
+              <div class="log-details">
+                <span class="log-title">${e.name} • +${e.effectiveMl} ml</span>
+                <span class="log-sub">${e.time} • vypito ${e.rawMl} ml (koeficient ${pct} %)</span>
+              </div>
+            </div>
+            <button class="del-log" data-del="${e.id}" title="Smazat záznam">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.del-log').forEach((btn) => {
+        btn.addEventListener('click', () => removeLogEntry(Number(btn.dataset.del)));
+      });
+    }
+
+    function renderWeekBars() {
+      const container = document.getElementById('weekBars');
+      const dayNames = ['Ne', 'Po', 'Ut', 'St', 'Čt', 'Pá', 'So'];
+      let html = '';
+
+      for (let i = 6; i >= 0; i--) {
+        const key = getTodayKey(i);
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const label = i === 0 ? 'Dnes' : dayNames[d.getDay()];
+        const { effective } = getDayTotals(key);
+        const pct = Math.min(Math.round((effective / state.goalMl) * 100), 100);
+        const isDone = effective >= state.goalMl;
+
+        html += `
+          <div class="day-col" title="${key}: ${effective} / ${state.goalMl} ml">
+            <div class="day-track">
+              <div class="day-fill ${isDone ? 'done' : ''}" style="height:${pct}%;"></div>
+            </div>
+            <span class="day-label">${label}</span>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderHero();
+      renderVolumes();
+      renderDrinksGrid();
+      renderTodayLogs();
+      renderWeekBars();
+    }
+
+    // --- Modální okno: Přidání vlastního nápoje ---
+    function openAddDrinkModal() {
+      document.getElementById('newDrinkName').value = '';
+      document.getElementById('newDrinkFactor').value = '95';
+      document.getElementById('newDrinkDefaultVol').value = '';
+
+      const emojiPicker = document.getElementById('emojiPicker');
+      emojiPicker.innerHTML = EMOJI_CHOICES.map((em) =>
+        `<button type="button" class="emoji-opt ${em === pickedEmoji ? 'selected' : ''}" data-em="${em}">${em}</button>`
+      ).join('');
+      emojiPicker.querySelectorAll('.emoji-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pickedEmoji = btn.dataset.em;
+          emojiPicker.querySelectorAll('.emoji-opt').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+
+      const colorPicker = document.getElementById('colorPicker');
+      colorPicker.innerHTML = COLOR_CHOICES.map((c) =>
+        `<button type="button" class="color-opt ${c === pickedColor ? 'selected' : ''}" data-c="${c}" style="background:${c};"></button>`
+      ).join('');
+      colorPicker.querySelectorAll('.color-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pickedColor = btn.dataset.c;
+          colorPicker.querySelectorAll('.color-opt').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+
+      document.getElementById('addDrinkModal').classList.add('open');
+    }
+
+    document.getElementById('cancelAddDrink').addEventListener('click', () => {
+      document.getElementById('addDrinkModal').classList.remove('open');
+    });
+
+    document.getElementById('saveAddDrink').addEventListener('click', () => {
+      const name = document.getElementById('newDrinkName').value.trim();
+      const factorPct = Number(document.getElementById('newDrinkFactor').value);
+      const defaultVolRaw = document.getElementById('newDrinkDefaultVol').value.trim();
+
+      if (!name) {
+        alert('Zadej název nápoje.');
+        return;
+      }
+      if (!factorPct || factorPct < 10 || factorPct > 150) {
+        alert('Koeficient hydratace musí být mezi 10 % a 150 %.');
+        return;
+      }
+
+      const customDrink = {
+        id: 'custom_' + Date.now(),
+        name,
+        icon: pickedEmoji,
+        factor: factorPct / 100,
+        color: pickedColor,
+        defaultVol: defaultVolRaw ? Number(defaultVolRaw) : null,
+        custom: true
+      };
+
+      state.customDrinks.push(customDrink);
+      saveState();
+      document.getElementById('addDrinkModal').classList.remove('open');
+      renderDrinksGrid();
+    });
+
+    // --- Modální okno: Nastavení ---
+    document.getElementById('settingsBtn').addEventListener('click', () => {
+      document.getElementById('goalInput').value = state.goalMl;
+      renderCustomManageList();
+      document.getElementById('settingsModal').classList.add('open');
+    });
+
+    function renderCustomManageList() {
+      const box = document.getElementById('customManageList');
+      if (state.customDrinks.length === 0) {
+        box.innerHTML = `<span style="font-size:13px;color:var(--muted);">Zatím nemáš žádné vlastní nápoje. Přidáš je tlačítkem „+ Vlastní nápoj“.</span>`;
+        return;
+      }
+      box.innerHTML = state.customDrinks.map((d) => `
+        <div class="custom-manage-row">
+          <span>${d.icon} <strong>${d.name}</strong> (${Math.round(d.factor * 100)} %)</span>
+          <button type="button" class="del-log" data-del-drink="${d.id}">Smazat</button>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-del-drink]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delDrink;
+          state.customDrinks = state.customDrinks.filter((d) => d.id !== id);
+          saveState();
+          renderCustomManageList();
+          renderDrinksGrid();
+        });
+      });
+    }
+
+    document.getElementById('closeSettings').addEventListener('click', () => {
+      document.getElementById('settingsModal').classList.remove('open');
+    });
+
+    document.getElementById('saveSettings').addEventListener('click', () => {
+      const newGoal = Number(document.getElementById('goalInput').value);
+      if (newGoal >= 500 && newGoal <= 8000) {
+        state.goalMl = newGoal;
+        saveState();
+        renderAll();
+      }
+      document.getElementById('settingsModal').classList.remove('open');
+    });
+
+    // --- Výběr objemu a kliknutí na Kapylalu ---
+    document.querySelectorAll('.vol-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedVol = Number(btn.dataset.vol);
+        saveState();
+        renderVolumes();
+      });
+    });
+
+    document.getElementById('customVolBtn').addEventListener('click', () => {
+      const val = prompt('Zadej vlastní objem v ml (např. 150 nebo 400):', String(state.selectedVol));
+      const num = Number(val);
+      if (num >= 10 && num <= 3000) {
+        state.selectedVol = num;
+        saveState();
+        document.querySelectorAll('.vol-btn').forEach((b) => b.classList.remove('active'));
+      }
+    });
+
+    document.getElementById('capyStage').addEventListener('click', () => {
+      const water = DEFAULT_DRINKS[0];
+      addDrinkEntry(water);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
