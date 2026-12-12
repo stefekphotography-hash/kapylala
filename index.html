@@ -545,77 +545,93 @@
     <!-- HLAVNÍ VIZUÁL KAPYLALY -->
     <section class="hero-card">
       <div class="capy-stage" id="capyStage" title="Klikni pro rychlý doušek vody">
-        <svg viewBox="0 0 240 210" width="220" height="195" xmlns="http://www.w3.org/2000/svg">
+       <svg viewBox="0 0 240 210" width="220" height="195" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <!-- Obrys Kapylaly jako ořezová maska pro hladinu vody -->
+            <!-- Obrys sedící kapybary z profilu jako ořezová maska pro hladinu vody -->
             <clipPath id="capyClip">
-              <path d="M 52 146
-                       C 42 132, 42 104, 56 84
-                       C 64 72, 74 62, 92 56
-                       C 108 51, 134 51, 152 60
-                       C 172 70, 185 88, 188 110
-                       C 191 132, 180 156, 158 168
-                       C 138 179, 98 180, 74 170
-                       C 62 165, 56 155, 52 146 Z" />
+              <path d="M 30 92
+                       C 28 78, 36 69, 54 67
+                       L 94 64
+                       C 108 63, 120 67, 130 76
+                       C 156 80, 184 96, 192 124
+                       C 199 148, 190 174, 166 177
+                       L 76 177
+                       C 64 177, 60 166, 65 154
+                       C 70 142, 76 130, 74 118
+                       C 54 118, 35 112, 31 101
+                       C 29 97, 30 94, 30 92 Z" />
             </clipPath>
           </defs>
 
-          <!-- Stín pod Kapylalou -->
-          <ellipse cx="120" cy="182" rx="68" ry="11" fill="#dfd4c3" />
+          <!-- Stín pod kapybarou -->
+          <ellipse cx="122" cy="183" rx="72" ry="10" fill="#dfd4c3" />
 
-          <!-- Základní silueta těla (prázdný stav) -->
-          <path d="M 52 146
-                   C 42 132, 42 104, 56 84
-                   C 64 72, 74 62, 92 56
-                   C 108 51, 134 51, 152 60
-                   C 172 70, 185 88, 188 110
-                   C 191 132, 180 156, 158 168
-                   C 138 179, 98 180, 74 170
-                   C 62 165, 56 155, 52 146 Z"
-                fill="#e6dac8" stroke="#8c6d53" stroke-width="3.5" />
+          <!-- Zadní packa (v pozadí) -->
+          <path d="M 102 168 C 98 178, 114 180, 120 174" fill="#a88262" stroke="#6f533c" stroke-width="3.2" stroke-linecap="round" />
 
-          <!-- Plnící se hladina tekutiny uvnitř Kapylaly -->
+          <!-- Základní silueta těla a hlavy kapybary (prázdný stav) -->
+          <path d="M 30 92
+                   C 28 78, 36 69, 54 67
+                   L 94 64
+                   C 108 63, 120 67, 130 76
+                   C 156 80, 184 96, 192 124
+                   C 199 148, 190 174, 166 177
+                   L 76 177
+                   C 64 177, 60 166, 65 154
+                   C 70 142, 76 130, 74 118
+                   C 54 118, 35 112, 31 101
+                   C 29 97, 30 94, 30 92 Z"
+                fill="#c89f7c" stroke="#6f533c" stroke-width="3.5" stroke-linejoin="round" />
+
+          <!-- Plnící se hladina tekutiny uvnitř kapybary -->
           <g clip-path="url(#capyClip)">
-            <g id="waterLevelGroup" class="wave-group" transform="translate(0, 182)">
+            <g id="waterLevelGroup" class="wave-group" transform="translate(0, 180)">
               <path id="waterWavePath" class="wave-anim"
-                    d="M 0 0 Q 30 -8 60 0 T 120 0 T 180 0 T 240 0 T 300 0 T 360 0 L 360 170 L 0 170 Z"
+                    d="M 0 0 Q 30 -7 60 0 T 120 0 T 180 0 T 240 0 T 300 0 T 360 0 L 360 170 L 0 170 Z"
                     fill="#3b9ad9" opacity="0.88" />
             </g>
           </g>
 
           <!-- Vnější obrys přes hladinu -->
-          <path d="M 52 146
-                   C 42 132, 42 104, 56 84
-                   C 64 72, 74 62, 92 56
-                   C 108 51, 134 51, 152 60
-                   C 172 70, 185 88, 188 110
-                   C 191 132, 180 156, 158 168
-                   C 138 179, 98 180, 74 170
-                   C 62 165, 56 155, 52 146 Z"
-                fill="none" stroke="#6f533c" stroke-width="3.5" />
+          <path d="M 30 92
+                   C 28 78, 36 69, 54 67
+                   L 94 64
+                   C 108 63, 120 67, 130 76
+                   C 156 80, 184 96, 192 124
+                   C 199 148, 190 174, 166 177
+                   L 76 177
+                   C 64 177, 60 166, 65 154
+                   C 70 142, 76 130, 74 118
+                   C 54 118, 35 112, 31 101
+                   C 29 97, 30 94, 30 92 Z"
+                fill="none" stroke="#6f533c" stroke-width="3.5" stroke-linejoin="round" />
 
-          <!-- Ouško -->
-          <path d="M 142 56 C 148 41, 165 44, 161 62" fill="#b99372" stroke="#6f533c" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Typické malé zaoblené ouško vzadu na temeni -->
+          <path d="M 103 65 C 103 52, 117 52, 116 67" fill="#9c7556" stroke="#6f533c" stroke-width="3.2" stroke-linecap="round" />
 
-          <!-- Mandarinka / yuzu na hlavě (typický detail kapybary) -->
-          <circle cx="114" cy="44" r="13" fill="#f59e0b" stroke="#6f533c" stroke-width="3" />
-          <path d="M 114 31 C 118 23, 128 24, 126 31 C 121 33, 117 32, 114 31 Z" fill="#48bb78" stroke="#6f533c" stroke-width="2" />
+          <!-- Mandarinka na plochém temeni -->
+          <circle cx="80" cy="54" r="11.5" fill="#f59e0b" stroke="#6f533c" stroke-width="2.8" />
+          <path d="M 80 42.5 C 84 35, 93 36, 91 42 C 86 44, 83 43, 80 42.5 Z" fill="#48bb78" stroke="#6f533c" stroke-width="2" />
 
-          <!-- Čumáček (světlejší ploška vlevo) -->
-          <ellipse cx="74" cy="108" rx="23" ry="20" fill="#cbb094" opacity="0.72" />
+          <!-- Tmavší hranatější čumák vlevo -->
+          <path d="M 30 92 C 28 78, 36 69, 54 67 L 58 67 C 55 83, 55 101, 58 116 C 43 114, 33 109, 31 101 C 29 97, 30 94, 30 92 Z"
+                fill="#8c6648" opacity="0.45" />
 
-          <!-- Zavřené klidné oči kapybary -->
-          <path d="M 103 88 Q 112 94 121 88" fill="none" stroke="#3f2e21" stroke-width="3.2" stroke-linecap="round" />
-          <path d="M 134 90 Q 142 96 150 90" fill="none" stroke="#3f2e21" stroke-width="3.2" stroke-linecap="round" />
+          <!-- Nozdra a typický kapybaří pysk -->
+          <ellipse cx="38" cy="83" rx="3.2" ry="2.2" fill="#3f2e21" />
+          <path d="M 31 101 Q 44 103 53 98" fill="none" stroke="#3f2e21" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M 45 101 Q 49 106 54 104" fill="none" stroke="#3f2e21" stroke-width="2.4" stroke-linecap="round" />
 
-          <!-- Nozdry a klidný úsměv -->
-          <circle cx="66" cy="102" r="2.6" fill="#3f2e21" />
-          <circle cx="77" cy="103" r="2.6" fill="#3f2e21" />
-          <path d="M 71 106 L 71 115 M 63 117 Q 71 122 80 116" fill="none" stroke="#3f2e21" stroke-width="2.8" stroke-linecap="round" />
+          <!-- Vysoko posazené klidné oko kapybary -->
+          <path d="M 74 82 Q 83 87 92 81" fill="none" stroke="#3f2e21" stroke-width="3.2" stroke-linecap="round" />
 
-          <!-- Růžové tvářičky (zobrazí se při vyšší hydrataci) -->
-          <ellipse id="blushLeft" cx="96" cy="103" rx="6" ry="3.5" fill="#f687b3" opacity="0.35" />
-          <ellipse id="blushRight" cx="155" cy="105" rx="6" ry="3.5" fill="#f687b3" opacity="0.35" />
+          <!-- Naznačená přední packa a sedící stehno -->
+          <path d="M 88 134 C 84 150, 82 164, 82 176" fill="none" stroke="#6f533c" stroke-width="3" stroke-linecap="round" />
+          <path d="M 142 132 C 130 144, 130 166, 144 176" fill="none" stroke="#6f533c" stroke-width="3" stroke-linecap="round" />
+
+          <!-- Růžové tvářičky -->
+          <ellipse id="blushLeft" cx="68" cy="94" rx="5.5" ry="3.2" fill="#f687b3" opacity="0.35" />
+          <ellipse id="blushRight" cx="96" cy="93" rx="5.5" ry="3.2" fill="#f687b3" opacity="0.35" />
         </svg>
       </div>
 
@@ -882,8 +898,8 @@
       document.getElementById('streakCount').textContent = computeStreak();
 
       // Pohyb hladiny uvnitř Kapylaly (spodek těla ~182, vršek ~54)
-      const emptyY = 182;
-      const fullY = 54;
+      const emptyY = 178;
+      const fullY = 63;
       const targetY = emptyY - clampedRatio * (emptyY - fullY);
       document.getElementById('waterLevelGroup').setAttribute('transform', `translate(0, ${targetY.toFixed(1)})`);
 
